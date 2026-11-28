@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WeCare Partnership Pitch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a founders' pitch to a technical investor, dense, sourced, calm confidence
+   IDEA the patient's claim journey board inside a billing office: stations, a token moving through, figures in the margin
+   PICTURE the credentialing-first route with a live token travelling from ad click to billing client to reference
+   COLOUR deep clinic green-black ground, bone ink, claim-form red accent, sage support
+   TYPE Archivo wide 800 for figures and titles + Inter for text
+   LAYOUT title across top, four figures, route full width; then banded sections with calculators beside their results; phone stacks */
+:root{color-scheme:dark;--bg:#0a0f12;--s1:#10181c;--s2:#162127;--line:#24343c;--ink:#f2f6f7;--mut:#9fb0b6;--red:#ff4b3e;--sage:#1ee3cf;--sage2:#0f5c58;--yel:#ffd23f;--pink:#ff3d8b;--grad:linear-gradient(90deg,#ff4b3e,#ff3d8b)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--sage)}
+h1,h2,h3,.num{font-family:Archivo,Inter,sans-serif;font-stretch:112%;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:800;text-wrap:balance;max-width:20ch}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.08;font-weight:800;text-wrap:balance;max-width:24ch}
+h3{font-size:19px;font-weight:700;line-height:1.2}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.band+.band{border-top:1px solid var(--line)}
+.alt{background:var(--s1)}
+.lede{color:var(--mut);font-size:17px;max-width:62ch;margin-top:14px}
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:6px;align-items:center;overflow-x:auto;padding:10px max(5vw,16px)}
+.brand{font-family:Archivo,sans-serif;font-weight:800;font-stretch:112%;margin-right:auto;white-space:nowrap;padding-right:14px}
+.brand b{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.nav a{flex:none;color:var(--mut);text-decoration:none;font-size:14px;padding:8px 10px;border-radius:8px}
+.nav a:hover,.nav a:focus-visible{color:var(--ink);background:var(--s2);outline:none}
+.hero h1{margin-top:4px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5em,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:32px}
+.fig1{background:var(--s1);padding:18px 20px}
+.num{font-size:clamp(30px,3.6vw,44px);font-weight:800;line-height:1;white-space:nowrap}
+.fig1:nth-child(1) .num{color:var(--red)}.fig1:nth-child(2) .num{color:var(--sage)}.fig1:nth-child(3) .num{color:var(--yel)}.fig1:nth-child(4) .num{color:var(--pink)}
+.fig1{border-top:3px solid transparent}.fig1:nth-child(1){border-top-color:var(--red)}.fig1:nth-child(2){border-top-color:var(--sage)}.fig1:nth-child(3){border-top-color:var(--yel)}.fig1:nth-child(4){border-top-color:var(--pink)}
+.fig1 p{color:var(--mut);font-size:14px;margin-top:8px}
+.route{margin-top:34px;background:linear-gradient(160deg,color-mix(in srgb,var(--sage) 8%,var(--s1)),var(--s1) 55%,color-mix(in srgb,var(--pink) 7%,var(--s1)));border:1px solid color-mix(in srgb,var(--sage) 35%,var(--line));border-radius:10px;padding:26px 22px 22px;position:relative}
+.route h3{margin-bottom:22px}
+.track{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.track::before{content:"";position:absolute;left:10%;right:10%;top:21px;height:2px;background:repeating-linear-gradient(90deg,var(--sage) 0 8px,transparent 8px 14px)}
+.tok{position:absolute;top:13px;left:10%;width:18px;height:18px;border-radius:50%;background:var(--red);box-shadow:0 0 0 6px color-mix(in srgb,var(--red) 25%,transparent),0 0 24px var(--red);animation:go 7s cubic-bezier(.6,0,.4,1) infinite}
+@keyframes go{0%{left:calc(10% - 9px)}20%{left:calc(30% - 9px)}40%{left:calc(50% - 9px)}60%{left:calc(70% - 9px)}80%,100%{left:calc(90% - 9px)}}
+.st{position:relative;text-align:center}
+.dot{width:44px;height:44px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;background:var(--s2);border:2px solid var(--sage2);font-family:Archivo,sans-serif;font-weight:800;color:var(--sage);position:relative;z-index:1}
+.st.on .dot{border-color:var(--red);color:#fff;background:var(--red);box-shadow:0 0 20px color-mix(in srgb,var(--red) 60%,transparent)}
+.dot{transition:background .3s,box-shadow .3s}
+.st b{display:block;font-size:15px;line-height:1.3}
+.st span{display:block;color:var(--mut);font-size:13.5px;margin-top:4px;line-height:1.4}
+.loop{margin-top:20px;padding-top:16px;border-top:1px dashed var(--line);color:var(--mut);font-size:14.5px}
+.loop strong{color:var(--sage)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:30px;align-items:start}
+.card{background:var(--s2);border:1px solid var(--line);border-radius:10px;padding:22px}
+.alt .card{background:var(--bg)}
+.card h3{margin-bottom:14px}
+.note{color:var(--mut);font-size:13.5px;margin-top:14px}
+.bars{display:grid;gap:14px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 5.2em;gap:12px;align-items:center;font-size:14.5px}
+.bar .t{height:30px;background:var(--s1);border-radius:6px;overflow:hidden}
+.alt .bar .t{background:var(--s2)}
+.bar .f{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--sage2),var(--sage));transition:width 1s ease}
+.bar .f.hot{background:var(--grad)}
+.bar .v{text-align:right;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.grp{color:var(--mut);font-size:13px;margin:6px 0 -6px}
+.db{display:grid;gap:22px}
+.dbr p{font-size:14.5px;margin-bottom:10px}
+.dbt{position:relative;height:34px}
+.dbt .ln{position:absolute;top:16px;height:3px;background:color-mix(in srgb,var(--red) 55%,transparent);border-radius:3px}
+.dbt i{position:absolute;top:8px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--mut)}
+.dbt i.b{background:var(--red)}
+.dbt em{position:absolute;top:-14px;font-style:normal;font-size:13px;color:var(--mut);transform:translateX(-50%);white-space:nowrap}
+.dbt em.b{color:var(--ink);font-weight:600}
+.big{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:clamp(40px,6vw,72px);line-height:1;letter-spacing:-.03em;white-space:nowrap;color:var(--red);background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.calc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:26px;align-items:center}
+.ctl{display:grid;gap:20px}
+.ctl label{display:flex;justify-content:space-between;gap:10px;font-size:14.5px;color:var(--mut)}
+.ctl label output{color:var(--ink);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent;margin:0;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--red),var(--pink) var(--p,50%),var(--line) var(--p,50%))}
+input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:linear-gradient(90deg,var(--red),var(--pink) var(--p,50%),var(--line) var(--p,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-9px;border-radius:50%;background:var(--ink);border:5px solid var(--pink);box-shadow:0 0 14px var(--pink)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--ink);border:5px solid var(--pink);box-shadow:0 0 14px var(--pink)}
+input[type=range]:focus-visible{outline:2px solid var(--sage);outline-offset:2px;border-radius:6px}
+.res{background:var(--bg);border:1px solid color-mix(in srgb,var(--pink) 45%,var(--line));box-shadow:inset 0 3px 0 var(--pink);border-radius:8px;padding:24px}
+.alt .res{background:var(--s2)}
+.res p{color:var(--mut);font-size:14px}
+.res .sub{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid var(--line);padding-top:14px}
+.res .sub b{display:block;font-family:Archivo,sans-serif;font-stretch:112%;font-size:22px;color:var(--ink);white-space:nowrap}
+.paths{display:grid;gap:16px;margin-top:30px}
+.path{background:var(--s2);border:1px solid var(--line);border-radius:10px;padding:18px 20px}
+.path h3{font-size:16px;margin-bottom:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chip{background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px}
+.chip.bad{border-color:var(--red);color:var(--red);font-weight:600}
+.chip.good{border-color:var(--sage);color:#04201d;background:var(--sage);font-weight:700}
+.chip.bad{background:color-mix(in srgb,var(--red) 15%,transparent)}
+.arr{color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mut);font-weight:500;font-size:13.5px}
+td.r{white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums}
+tr.hi td{color:var(--yel)}
+.scroll{overflow-x:auto}
+.lanes{margin-top:8px}
+.mh{display:grid;grid-template-columns:5.5em repeat(12,minmax(0,1fr));gap:3px;font-size:12.5px;color:var(--mut);text-align:center;margin-bottom:6px}
+.lane{display:grid;grid-template-columns:5.5em repeat(12,minmax(0,1fr));gap:3px;margin-bottom:6px;align-items:center}
+.lane>span{font-size:14px;font-weight:600}
+.lane>i{height:28px;border-radius:4px}
+.key{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px;font-size:13.5px;color:var(--mut)}
+.key i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:6px}
+.pages{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px}
+.pg{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:16px}
+.pg .num{font-size:34px;color:var(--sage)}.pg:nth-child(2) .num{color:var(--yel)}.pg:nth-child(3) .num{color:var(--pink)}.pg:nth-child(4) .num{color:var(--red)}
+.pg b{display:block;margin-top:8px;font-size:15px}
+.pg span{display:block;color:var(--mut);font-size:13px;margin-top:4px;line-height:1.4}
+.phases{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:30px}
+.ph{background:var(--s2);border:1px solid var(--line);border-radius:10px;padding:20px;transition:border-color .2s,transform .2s}
+.ph:hover{border-color:var(--sage);transform:translateY(-3px);box-shadow:0 8px 30px color-mix(in srgb,var(--sage) 18%,transparent)}
+.ph{border-top:3px solid var(--c)}.ph .when{color:var(--c)!important}
+.ph:nth-child(1){--c:var(--red)}.ph:nth-child(2){--c:var(--pink)}.ph:nth-child(3){--c:var(--yel)}.ph:nth-child(4){--c:var(--sage)}
+.ph .when{font-family:Archivo,sans-serif;font-stretch:112%;font-weight:800;font-size:22px;color:var(--red)}
+.ph ul{margin:12px 0 0;padding-left:18px;color:var(--mut);font-size:14.5px}
+.ph li+li{margin-top:6px}
+.src{columns:2;column-gap:40px;font-size:14px;color:var(--mut);padding-left:18px}
+.src li{margin-bottom:8px;break-inside:avoid}
+.foot{color:var(--mut);font-size:13.5px}
+@media(max-width:860px){.two,.calc{grid-template-columns:minmax(0,1fr)}.phases{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+.track{grid-template-columns:minmax(0,1fr);gap:18px;padding-left:58px}
+.track::before{left:21px;right:auto;top:22px;bottom:22px;width:2px;height:auto;background:repeating-linear-gradient(180deg,var(--sage) 0 8px,transparent 8px 14px)}
+.tok{left:13px;top:13px;animation-name:gov}
+@keyframes gov{0%{top:13px}20%{top:calc(25% + 3px)}40%{top:calc(50% - 6px)}60%{top:calc(75% - 16px)}80%,100%{top:calc(100% - 31px)}}
+.st{text-align:left}.dot{position:absolute;left:-58px;top:0;margin:0}
+.st b{padding-top:2px}
+.phases{grid-template-columns:minmax(0,1fr)}
+.bar{grid-template-columns:6em minmax(0,1fr) 4.6em;font-size:13.5px}
+.src{columns:1}
+.mh,.lane{grid-template-columns:4em repeat(12,minmax(0,1fr))}
+.mh span:nth-child(odd):not(:first-child){visibility:hidden}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:7em minmax(0,1fr);gap:10px;border:0;padding:4px 0}.stack td::before{content:attr(data-l);color:var(--mut)}
+}
+@media(prefers-reduced-motion:reduce){.tok{animation:none}html{scroll-behavior:auto}.bar .f,.ph{transition:none}}
+</style>
+</head>
+<body>
+<nav class="nav"><div class="wrap">
+<span class="brand">We<b>Care</b> partnership</span>
+<a href="#strategy">Strategy</a><a href="#market">Market</a><a href="#urgency">Urgency</a><a href="#revenue">Revenue</a><a href="#marketing">Marketing</a><a href="#seo">SEO</a><a href="#roadmap">Roadmap</a><a href="#risks">Risks</a>
+</div></nav>
+
+<section class="band hero"><div class="wrap">
+<h1>We've spent 6 years getting US doctors paid. Now we're doing it under our own name.</h1>
+<p class="lede">Four partners from US medical billing and healthcare marketing. WeCare started a month ago. The website goes live in the next few days, and the US registration is in progress.</p>
+<div class="figs">
+<div class="fig1"><div class="num">6+ yrs</div><p>In US medical billing and healthcare marketing</p></div>
+<div class="fig1"><div class="num">$9,000</div><p>Peak monthly Google Ads budget we've managed in this niche</p></div>
+<div class="fig1"><div class="num">3 to 4</div><p>Quality billing leads a day at that budget, every day</p></div>
+<div class="fig1"><div class="num">4</div><p>Partners covering ads, sales, onboarding and operations</p></div>
+</div>
+<div class="route" id="journey">
+<h3>How a WeCare client moves from first click to billing</h3>
+<div class="track" id="track">
+<div class="tok" aria-hidden="true"></div>
+<div class="st"><div class="dot">1</div><b>Google Ads lead</b><span>Doctor searching for credentialing help, needs it now</span></div>
+<div class="st"><div class="dot">2</div><b>Credentialing client</b><span>No reference asked, they care about speed</span></div>
+<div class="st"><div class="dot">3</div><b>Enrolled with payers</b><span>2 to 3 months working together, trust built</span></div>
+<div class="st"><div class="dot">4</div><b>Billing client</b><span>Recurring % of collections, every month</span></div>
+<div class="st"><div class="dot">5</div><b>Reference</b><span>Closes the next billing deal for us</span></div>
+</div>
+<p class="loop">Every client at step 5 feeds step 4 for someone new. <strong>Credentialing gets us in the door, billing pays every month, references keep the door open.</strong></p>
+</div>
+</div></section>
+
+<section class="band alt" id="strategy"><div class="wrap">
+<h2>Getting a billing lead is easy. Closing it as a new company is a different world.</h2>
+<p class="lede">Before handing over billing, almost every practice asks one question: can I speak to a current client? A new company has no answer to that. We've seen it from the inside for 6 years. Leads were never the problem, references were.</p>
+<div class="paths">
+<div class="path"><h3>Going straight for billing</h3>
+<div class="chips"><span class="chip">Billing lead</span><span class="arr">→</span><span class="chip">Sales call</span><span class="arr">→</span><span class="chip">Can I talk to a current client?</span><span class="arr">→</span><span class="chip bad">No reference, deal lost</span></div></div>
+<div class="path"><h3>Our way: credentialing first</h3>
+<div class="chips"><span class="chip">Credentialing lead</span><span class="arr">→</span><span class="chip">No reference asked</span><span class="arr">→</span><span class="chip">Enrolled, 2 to 3 months together</span><span class="arr">→</span><span class="chip">Billing offered as a known team</span><span class="arr">→</span><span class="chip good">Billing client + reference</span></div></div>
+</div>
+</div></section>
+
+<section class="band" id="market"><div class="wrap">
+<h2>A multi-billion dollar market that keeps growing every year</h2>
+<div class="two">
+<div class="card"><h3>US market size, USD billions</h3>
+<div class="bars" id="mkt"></div>
+<p class="note">Research firms give different totals, but every one shows double-digit growth for billing outsourcing.</p></div>
+<div class="card"><h3>Why doctors outsource: denials keep rising</h3>
+<div class="db" id="den"></div>
+<div style="margin-top:26px;display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap"><div class="big">$20B+</div><p style="color:var(--mut);font-size:14.5px;max-width:28ch">a year spent on rework of denied claims alone, before the lost revenue itself</p></div>
+<p class="note">Missing or wrong data is exactly what a good billing team fixes.</p></div>
+</div>
+</div></section>
+
+<section class="band alt" id="urgency"><div class="wrap">
+<h2>A doctor who isn't credentialed can't bill. Every day of delay is money gone.</h2>
+<p class="lede">That's why credentialing sells fast. Drag the sliders to see what a delay costs a practice.</p>
+<div class="calc" style="margin-top:30px">
+<div class="ctl">
+<div><label for="cd">Credentialing delay <output id="cdo"></output></label><input type="range" id="cd" min="30" max="180" step="10" value="90"></div>
+<div><label for="cl">Lost revenue per provider per day <output id="clo"></output></label><input type="range" id="cl" min="1000" max="5000" step="250" value="2000"></div>
+<div><label for="cp">Providers waiting <output id="cpo"></output></label><input type="range" id="cp" min="1" max="10" step="1" value="1"></div>
+</div>
+<div class="res"><p>Revenue lost to the delay</p><div class="big" id="cr"></div>
+<div class="sub"><p>Per provider<b id="cr1"></b></p><p>Per week of delay<b id="cr2"></b></p></div></div>
+</div>
+<p class="note">69% of health systems, hospitals and provider groups report losses of $1,000 to $5,000 per provider per day from enrollment delays. Over 85% of applications have errors or gaps, which can push timelines past 180 days.</p>
+</div></section>
+
+<section class="band" id="revenue"><div class="wrap">
+<h2>Credentialing gets us in. Billing is what pays every month.</h2>
+<p class="lede">One billing client can stay for years, because switching billing companies is painful for a practice. Try a client's numbers.</p>
+<div class="calc" style="margin-top:30px">
+<div class="ctl">
+<div><label for="bp">Providers in the practice <output id="bpo"></output></label><input type="range" id="bp" min="1" max="15" step="1" value="3"></div>
+<div><label for="bc">Annual collections per provider <output id="bco"></output></label><input type="range" id="bc" min="200000" max="1000000" step="25000" value="500000"></div>
+<div><label for="br">Our billing rate <output id="bro"></output></label><input type="range" id="br" min="4" max="10" step="0.5" value="6"></div>
+</div>
+<div class="res"><p>WeCare revenue from this one client, per year</p><div class="big" id="bres"></div>
+<div class="sub"><p>Per month<b id="bm"></b></p><p>Practice collections<b id="bt"></b></p></div></div>
+</div>
+<div class="card" style="margin-top:28px"><h3>US billing pricing models</h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Model</th><th>US market pricing</th><th>Where it fits</th></tr></thead><tbody>
+<tr><td>Percentage of collections</td><td class="r">4% to 10%</td><td>Most common, our earnings grow with the practice</td></tr>
+<tr class="hi"><td>Common competitive range</td><td class="r">5% to 7%</td><td>Where most small and mid practices sign</td></tr>
+<tr><td>Premium / full-service RCM</td><td class="r">7% to 10%</td><td>Coding, denials, AR follow-up, patient billing</td></tr>
+<tr><td>Per claim</td><td class="r">$3 to $10</td><td>High volume, simple claims</td></tr>
+<tr><td>Monthly fixed fee</td><td class="r">$500 to $5,000+</td><td>Predictable cost for the practice</td></tr>
+<tr><td>Hybrid (fixed + commission)</td><td class="r">Negotiated</td><td>Larger groups</td></tr>
+</tbody></table></div></div>
+</div></section>
+
+<section class="band alt" id="marketing"><div class="wrap">
+<h2>We start small and only scale what's proven</h2>
+<p class="lede">Google Ads first, because the intent is there. A doctor searching for credentialing services needs it now.</p>
+<div class="calc" style="margin-top:30px">
+<div class="ctl">
+<div><label for="ad">Daily Google Ads budget <output id="ado"></output></label><input type="range" id="ad" min="40" max="100" step="5" value="40"></div>
+<p style="color:var(--mut);font-size:14.5px">We start at $40 a day and move toward $100 only when lead quality holds. The first weeks are for testing keywords and bringing cost per lead down.</p>
+<div class="card"><h3>Our past billing campaign, for reference</h3>
+<div class="bars" style="gap:10px">
+<div class="bar"><span>Budget</span><div class="t"><div class="f" style="width:100%"></div></div><span class="v">$9,000/mo</span></div>
+<div class="bar"><span>Leads</span><div class="t"><div class="f" style="width:100%"></div></div><span class="v">3 to 4/day</span></div>
+<div class="bar"><span>Cost/lead</span><div class="t"><div class="f hot" style="width:100%"></div></div><span class="v">$75 to $100</span></div>
+</div></div>
+</div>
+<div class="res"><p>Monthly ad spend</p><div class="big" id="ares"></div>
+<div class="sub"><p>Leads at past cost per lead<b id="al"></b></p><p>Share of past budget<b id="ash"></b></p></div>
+<p class="note">Reference only. Credentialing is a new campaign, so its cost per lead still has to be proven. We're not promising the same numbers at a lower budget.</p></div>
+</div>
+</div></section>
+
+<section class="band" id="seo"><div class="wrap">
+<h2>Ads stop when the budget stops. SEO keeps bringing leads.</h2>
+<p class="lede">Organic SEO starts the day the site goes live and runs every month without a break. Realistically, the first organic leads come in month 4 to 6, which is why ads carry the first months.</p>
+<div class="two">
+<div class="card"><h3>Paid and organic, month by month</h3>
+<div class="lanes" id="lanes"></div>
+<div class="key"><span><i style="background:var(--red)"></i>Ads live</span><span><i style="background:var(--sage2)"></i>SEO building</span><span><i style="background:var(--sage)"></i>Organic leads, growing</span></div>
+<p class="note">Every page that ranks is a lead source we don't pay per click for. When billing launches, the same base supports the billing site.</p></div>
+<div class="card"><h3>What we build</h3>
+<div class="pages" id="pages"></div>
+<p class="note">Plus technical setup from launch (indexing, speed, mobile, schema), a blog answering what doctors actually search, Google Business Profile, local listings, and steady authority building month after month.</p></div>
+</div>
+</div></section>
+
+<section class="band alt" id="roadmap"><div class="wrap">
+<h2>The first year, phase by phase</h2>
+<div class="phases">
+<div class="ph"><div class="when">Months 1 to 3</div><ul><li>Website live</li><li>Credentialing ads running at $40 a day</li><li>SEO pages going up</li><li>First clients onboarded</li></ul></div>
+<div class="ph"><div class="when">Months 3 to 6</div><ul><li>First credentialing clients move to billing</li><li>Billing website launched</li><li>First organic leads</li></ul></div>
+<div class="ph"><div class="when">Months 6 to 12</div><ul><li>Billing ads start, backed by real references</li><li>SEO bringing a steady share of leads</li><li>Team grows with client count</li></ul></div>
+<div class="ph"><div class="when">After 12 months</div><ul><li>Billing is the main revenue</li><li>Ads and SEO keep feeding new credentialing clients</li></ul></div>
+</div>
+</div></section>
+
+<section class="band" id="risks"><div class="wrap">
+<h2>What can go wrong, and what we do about it</h2>
+<div class="card" style="margin-top:28px"><div class="scroll"><table class="stack"><thead><tr><th>Risk</th><th>What we do</th></tr></thead><tbody>
+<tr><td>New brand, no reviews</td><td>Credentialing first, collect reviews from the first clients</td></tr>
+<tr><td>Billing pays after collections, a 1 to 2 month lag</td><td>Credentialing fees bring in cash in the early months</td></tr>
+<tr><td>Ad costs higher than expected</td><td>Start at $40 a day, scale only on results</td></tr>
+<tr><td>Payer delays make clients unhappy</td><td>Honest timelines from day one, weekly status updates</td></tr>
+<tr><td>HIPAA and data security</td><td>HIPAA-compliant processes and a BAA with every client</td></tr>
+</tbody></table></div></div>
+<p class="note" style="margin-top:22px">Calculators are illustrations from the inputs shown, not forecasts. Past campaign figures are from our own previous work in this niche.</p>
+</div></section>
+
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const usd=n=>'$'+Math.round(n).toLocaleString('en-US');
+const short=n=>n>=1e6?'$'+(n/1e6).toFixed(n>=1e7?1:2).replace(/\.?0+$/,'')+'M':n>=1e3?'$'+Math.round(n/1e3)+'k':usd(n);
+
+const mkt=[
+{g:'Billing outsourcing',l:'2024',v:6.26},{g:'',l:'2034',v:18.88,hot:1},
+{g:'Credentialing services',l:'2024',v:6.85},{g:'',l:'2032',v:13.25,hot:1}];
+$('mkt').innerHTML=mkt.map(d=>(d.g?'<div class="grp">'+d.g+'</div>':'')+
+'<div class="bar"><span>'+d.l+'</span><div class="t"><div class="f'+(d.hot?' hot':'')+'" data-w="'+(d.v/20*100)+'" style="width:0"></div></div><span class="v">$'+d.v.toFixed(2)+'B</span></div>').join('');
+
+const den=[{t:'Providers with a denial rate of 10% or higher',a:38,b:41},{t:'Denials caused by missing or inaccurate data',a:46,b:50}];
+const lo=30,hi=60,pos=v=>(v-lo)/(hi-lo)*100;
+$('den').innerHTML=den.map(d=>'<div class="dbr"><p>'+d.t+'</p><div class="dbt"><div class="ln" style="left:'+pos(d.a)+'%;width:'+(pos(d.b)-pos(d.a))+'%"></div><i style="left:'+pos(d.a)+'%"></i><i class="b" style="left:'+pos(d.b)+'%"></i><em style="left:'+pos(d.a)+'%">2024: '+d.a+'%</em><em class="b" style="left:'+pos(d.b)+'%">2025: '+d.b+'%</em></div></div>').join('');
+
+const lane=(name,cells)=>'<div class="lane"><span>'+name+'</span>'+cells.map(c=>'<i style="background:'+c+'"></i>').join('')+'</div>';
+const ads=Array(12).fill('var(--red)');
+const seo=Array.from({length:12},(_,i)=>i<3?'var(--sage2)':'color-mix(in srgb,var(--sage) '+Math.round(35+(i-3)*7.2)+'%,var(--sage2))');
+$('lanes').innerHTML='<div class="mh"><span></span>'+Array.from({length:12},(_,i)=>'<span>M'+(i+1)+'</span>').join('')+'</div>'+lane('Ads',ads)+lane('SEO',seo);
+
+const pages=[{n:4,b:'Service pages',s:'Credentialing, CAQH, EDI/EFT/ERA, hospital'},{n:10,b:'Payer pages',s:'Medicare, Florida Medicaid, Florida Blue, Aetna, UHC and more'},{n:4,b:'Specialty pages',s:'Mental health, physical therapy, dental, NP/PA'},{n:6,b:'Florida city pages',s:'Miami, Tampa, Orlando, Jacksonville, Fort Lauderdale, St. Pete'}];
+$('pages').innerHTML=pages.map(p=>'<div class="pg"><div class="num">'+p.n+'</div><b>'+p.b+'</b><span>'+p.s+'</span></div>').join('');
+
+const fill=el=>{const p=(el.value-el.min)/(el.max-el.min)*100;el.style.setProperty('--p',p+'%')};
+const cred=()=>{const d=+$('cd').value,l=+$('cl').value,p=+$('cp').value;
+$('cdo').textContent=d+' days';$('clo').textContent=usd(l);$('cpo').textContent=p+(p>1?' providers':' provider');
+$('cr').textContent=usd(d*l*p);$('cr1').textContent=usd(d*l);$('cr2').textContent=usd(7*l*p)};
+const bill=()=>{const p=+$('bp').value,c=+$('bc').value,r=+$('br').value;
+$('bpo').textContent=p+(p>1?' providers':' provider');$('bco').textContent=usd(c);$('bro').textContent=r+'%';
+const y=p*c*r/100;$('bres').textContent=usd(y);$('bm').textContent=usd(y/12);$('bt').textContent=short(p*c)};
+const adv=()=>{const d=+$('ad').value,m=d*30;
+$('ado').textContent=usd(d)+'/day';$('ares').textContent=usd(m);
+$('al').textContent=Math.round(m/100)+' to '+Math.round(m/75)+'/mo';$('ash').textContent=Math.round(m/9000*100)+'%'};
+const run={cd:cred,cl:cred,cp:cred,bp:bill,bc:bill,br:bill,ad:adv};
+for(const id in run){const el=$(id);fill(el);el.addEventListener('input',()=>{fill(el);run[id]()})}
+cred();bill();adv();
+
+requestAnimationFrame(()=>requestAnimationFrame(()=>{for(const f of document.querySelectorAll('.f[data-w]'))f.style.width=f.dataset.w+'%'}));
+
+const sts=[...document.querySelectorAll('#track .st')];
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduce){let i=0;const tick=()=>{sts.forEach((s,k)=>s.classList.toggle('on',k===i));i=(i+1)%5};tick();setInterval(tick,1400)}
+}
+</script>
+</body>
+</html>
